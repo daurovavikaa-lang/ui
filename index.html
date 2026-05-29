@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="hero">
+      <h1>Регистрация</h1>
+      <p>Введите данные для регистрации.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="icon">01</div>
+        <div>
+          <h2>Имя</h2>
+          <p>Введите имя двоичным кодом.</p>
+        </div>
+      </div>
+
+      <div class="hint">
+        Пример: A = 01000001, a = 01100001
+      </div>
+
+      <div class="row">
+        <input id="binaryInput" type="text" maxlength="8" placeholder="Введите 8 бит">
+        <button id="addBinarySymbol">Добавить</button>
+      </div>
+
+      <button class="secondary" id="clearUsername">Очистить</button>
+
+      <p class="status">Имя: <b id="usernameText">не введено</b></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="icon">02</div>
+        <div>
+          <h2>Страна</h2>
+          <p>Выберите страну на интерактивной карте.</p>
+        </div>
+      </div>
+
+      <div id="globeViz"></div>
+
+      <p class="status">Страна: <b id="selectedCountry">не выбрана</b></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="icon">03</div>
+        <div>
+          <h2>Дата рождения</h2>
+          <p>Листайте дни с 1 января 1 года.</p>
+        </div>
+      </div>
+
+      <div class="date-display" id="dateText">1 января 1 года</div>
+
+      <div class="row">
+        <button id="nextDay">Следующий день</button>
+        <button class="secondary" id="jumpTime">Рывок времени</button>
+      </div>
+
+      <p class="status">Год: <b id="yearText">1</b></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="icon">04</div>
+        <div>
+          <h2>Телефон</h2>
+          <p>Введите номер через Морзе.</p>
+        </div>
+      </div>
+
+      <div class="hint">
+        Короткое удержание = точка. Длинное удержание = тире.
+      </div>
+
+      <div class="row">
+        <button id="signalButton" class="signal">Сигнал</button>
+        <button id="finishSymbol">Получить цифру</button>
+        <button class="secondary" id="clearMorse">Очистить</button>
+      </div>
+
+      <p class="status">Код Морзе: <b id="morseCode">не введён</b></p>
+      <p class="status">Телефон: <b id="phoneNumber">не введён</b></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="icon">05</div>
+        <div>
+          <h2>Пароль</h2>
+          <p>Посчитайте пароль по формуле.</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        пароль = год + буквы страны + цифры телефона
+      </div>
+
+      <div class="row">
+        <input id="mathPasswordInput" type="number" placeholder="Введите результат">
+        <button id="checkMathPassword">Проверить</button>
+      </div>
+
+      <p class="status">Пароль: <b id="mathPasswordStatus">не проверен</b></p>
+    </section>
+
+    <section class="final-card">
+      <button class="register" id="registerBtn">Зарегистрироваться</button>
+      <p id="result">Заполните все поля.</p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
